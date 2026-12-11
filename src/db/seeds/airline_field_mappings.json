@@ -1,0 +1,114 @@
+[
+  {
+    "airline_code": "6E",
+    "operation": "book",
+    "version": { "$numberInt": "1" },
+    "request_map": [
+      { "internal": "booking_ref", "airline": "booking.reference", "type": "string", "required": true },
+      { "internal": "contact.name", "airline": "contact.full_name", "type": "string", "required": true },
+      { "internal": "contact.email", "airline": "contact.email_address", "type": "email", "required": true },
+      { "internal": "contact.phone", "airline": "contact.mobile", "type": "string", "required": true },
+      { "internal": "segments[].origin", "airline": "journey[].from", "type": "string", "required": true },
+      { "internal": "segments[].destination", "airline": "journey[].to", "type": "string", "required": true },
+      { "internal": "segments[].departure_at", "airline": "journey[].departure_time", "type": "datetime", "required": true },
+      { "internal": "passengers[].first_name", "airline": "travellers[].given_name", "type": "string", "required": true },
+      { "internal": "passengers[].last_name", "airline": "travellers[].surname", "type": "string", "required": true },
+      { "internal": "passengers[].email", "airline": "travellers[].email_address", "type": "email", "required": true },
+      {
+        "internal": "passengers[].gender",
+        "airline": "travellers[].sex",
+        "type": "string",
+        "required": true,
+        "transform": {
+          "kind": "enum_map",
+          "map": { "MALE": "M", "FEMALE": "F", "OTHER": "X" }
+        }
+      },
+      { "internal": "passengers[].date_of_birth", "airline": "travellers[].birth_date", "type": "date", "required": true },
+      { "internal": "payment.amount", "airline": "payment.amount", "type": "number", "required": true },
+      { "internal": "payment.currency", "airline": "payment.currency", "type": "string", "required": true },
+      { "internal": "payment.method", "airline": "payment.type", "type": "string", "required": true }
+    ],
+    "response_map": [
+      { "internal": "passengers[].first_name", "airline": "travellers[].given_name" },
+      { "internal": "passengers[].last_name", "airline": "travellers[].surname" },
+      {
+        "internal": "passengers[].gender",
+        "airline": "travellers[].sex",
+        "transform": {
+          "kind": "enum_map",
+          "map": { "M": "MALE", "F": "FEMALE", "X": "OTHER" }
+        }
+      },
+      { "internal": "booking_ref", "airline": "booking.reference" },
+      {
+        "internal": "status",
+        "airline": "booking.status",
+        "transform": {
+          "kind": "enum_map",
+          "map": { "OK": "CONFIRMED" }
+        }
+      },
+      { "internal": "airline_pnr", "airline": "pnr" },
+      { "internal": "total_amount", "airline": "fare.total" }
+    ],
+    "is_active": true,
+    "created_at": { "$date": "2026-01-01T00:00:00Z" }
+  },
+  {
+    "airline_code": "AI",
+    "operation": "book",
+    "version": { "$numberInt": "1" },
+    "request_map": [
+      { "internal": "booking_ref", "airline": "booking.locator", "type": "string", "required": true },
+      { "internal": "contact.name", "airline": "contact.name", "type": "string", "required": true },
+      { "internal": "contact.email", "airline": "contact.email", "type": "email", "required": true },
+      { "internal": "contact.phone", "airline": "contact.telephone", "type": "string", "required": true },
+      { "internal": "segments[].origin", "airline": "itinerary[].origin_code", "type": "string", "required": true },
+      { "internal": "segments[].destination", "airline": "itinerary[].destination_code", "type": "string", "required": true },
+      { "internal": "segments[].departure_at", "airline": "itinerary[].departure", "type": "datetime", "required": true },
+      { "internal": "passengers[].first_name", "airline": "pax[].forename", "type": "string", "required": true },
+      { "internal": "passengers[].last_name", "airline": "pax[].surname", "type": "string", "required": true },
+      { "internal": "passengers[].email", "airline": "pax[].email", "type": "email", "required": true },
+      {
+        "internal": "passengers[].gender",
+        "airline": "pax[].gender_code",
+        "type": "string",
+        "required": true,
+        "transform": {
+          "kind": "enum_map",
+          "map": { "MALE": "1", "FEMALE": "2", "OTHER": "9" }
+        }
+      },
+      { "internal": "passengers[].date_of_birth", "airline": "pax[].dob", "type": "date", "required": true },
+      { "internal": "payment.amount", "airline": "pricing.amount", "type": "number", "required": true },
+      { "internal": "payment.currency", "airline": "pricing.currency", "type": "string", "required": true },
+      { "internal": "payment.method", "airline": "payment.method", "type": "string", "required": true }
+    ],
+    "response_map": [
+      { "internal": "passengers[].first_name", "airline": "pax[].forename" },
+      { "internal": "passengers[].last_name", "airline": "pax[].surname" },
+      {
+        "internal": "passengers[].gender",
+        "airline": "pax[].gender_code",
+        "transform": {
+          "kind": "enum_map",
+          "map": { "1": "MALE", "2": "FEMALE", "9": "OTHER" }
+        }
+      },
+      { "internal": "booking_ref", "airline": "booking.locator" },
+      {
+        "internal": "status",
+        "airline": "booking.state",
+        "transform": {
+          "kind": "enum_map",
+          "map": { "ACCEPTED": "CONFIRMED" }
+        }
+      },
+      { "internal": "airline_pnr", "airline": "record_locator" },
+      { "internal": "total_amount", "airline": "pricing.total" }
+    ],
+    "is_active": true,
+    "created_at": { "$date": "2026-01-01T00:00:00Z" }
+  }
+]

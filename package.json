@@ -1,0 +1,28 @@
+{
+  "name": "flight-booking-postgres-prototype",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "find src scripts tests -type f -name '*.js' -print0 | xargs -0 -n1 node --check",
+    "test": "node --test tests/*.test.js",
+    "migrate": "node scripts/migrate.js",
+    "seed:pg": "node scripts/seed.js",
+    "issue-token": "node scripts/issueToken.js",
+    "wallet:credit": "node scripts/creditWallet.js",
+    "secrets:encrypt": "node scripts/encryptVendorSecrets.js",
+    "seed:mongo": "node scripts/seedMongo.js",
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "bson": "^6.10.1",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "ioredis": "^5.4.2",
+    "mongodb": "^7.10.0",
+    "pg": "^8.13.1",
+    "pino": "^9.14.0",
+    "zod": "^4.6.7"
+  }
+}
